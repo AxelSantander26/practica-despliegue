@@ -7,6 +7,8 @@ package com.proyecto.demo;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import java.nio.file.Paths;
 
 /**
  *
@@ -18,7 +20,7 @@ public class MvcConfig implements WebMvcConfigurer{
     @Override
     public void addViewControllers(ViewControllerRegistry registry){
         
-        registry.addViewController("/").setViewName("Inicio");
+        registry.addViewController("/").setViewName("LoginCliente");
         registry.addViewController("/Inicio/inicio").setViewName("Inicio");
         /*registry.addViewController("/Inicio/index").setViewName("index"); //ADMINISTRADOR        
         registry.addViewController("/cliente/nuevo").setViewName("RegistroCliente");
@@ -30,5 +32,14 @@ public class MvcConfig implements WebMvcConfigurer{
     }
 
 
+    
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        String uploadLocation = Paths.get("uploads", "products").toAbsolutePath().toUri().toString();
+        if (!uploadLocation.endsWith("/")) {
+            uploadLocation += "/";
+        }
+        registry.addResourceHandler("/uploads/products/**").addResourceLocations(uploadLocation);
+    }
     
 }

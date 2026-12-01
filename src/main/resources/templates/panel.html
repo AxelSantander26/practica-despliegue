@@ -1,73 +1,80 @@
-<html xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>PANEL ADMINISTRADOR</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"> <!-- Agrega Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="/css/admin.css">
     </head>
-    <body>
-        
-        <style>
-       body {
-           background-color: #f8f9fa; /* Fondo de la página */
-       }
-       .header {
-           background-color: #343a40; /* Color de fondo del encabezado */
-           color: white; /* Color del texto del encabezado */
-           padding: 20px; /* Espaciado del encabezado */
-       }
-       .logout-btn {
-           position: absolute; /* Posicionamiento absoluto */
-           right: 20px; /* Margen a la derecha */
-           bottom: 20px; /* Margen a la parte inferior */
-       }
-      
-        </style>
-   
-    
-
-        <header class="header">
-            <h1 class="text-center">Bienvenido al Panel, Administrador</h1>
-        </header>
-
-
-        <div class="container main-content text-center" style="margin-top: 150px;">
-            <p class="h3 mb-4">¡Has iniciado sesión exitosamente!</p>
-
-            <div class="row justify-content-center">
-                <div class="col-md-3 mb-2">
-                    <a href="/" class="btn btn-success w-100">Menu Principal</a>
-                </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/administrador/productos/nuevo" class="btn btn-primary w-100">Agregar Producto</a>
-                </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/administrador/productos" class="btn btn-primary w-100">Mostrar Productos</a>
-                </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/CompraDetalle/catalogo" class="btn btn-secondary w-100">Visualizar Catalogo</a>
-                </div>
+    <body class="admin-shell">
+        <aside class="admin-sidebar">
+            <a href="/administrador/panel" class="admin-brand">
+                <span class="admin-brand-mark"><i class="bi bi-phone"></i></span>
+                <span class="admin-brand-copy"><strong>Movil Tech</strong><small>Gestión de tienda</small></span>
+            </a>
+            <nav class="admin-nav">
+                <span class="admin-nav-label">General</span>
+                <a href="/administrador/panel" class="active"><i class="bi bi-grid-1x2"></i>Panel</a>
+                <span class="admin-nav-label">Administración</span>
+                <a href="/administrador/productos"><i class="bi bi-phone"></i>Productos</a>
+                <a href="/administrador/productos/nuevo"><i class="bi bi-plus-square"></i>Agregar producto</a>
+                <a href="/cliente"><i class="bi bi-people"></i>Clientes</a>
+                <a href="/compras/BuscarProductsDeClient"><i class="bi bi-receipt"></i>Pedidos de clientes</a>
+                <a href="/administrador/productos/backup"><i class="bi bi-database"></i>Realizar backup</a>
+                <span class="admin-nav-label">Tienda</span>
+                <a href="/CompraDetalle/catalogo"><i class="bi bi-shop"></i>Ver catálogo</a>
+            </nav>
+            <div class="admin-sidebar-bottom">
+                <a href="/administrador/login"><i class="bi bi-box-arrow-left"></i>Cerrar sesión</a>
             </div>
-
-            <div class="row justify-content-center mt-3">
-                <div class="col-md-3 mb-2">
-                    <a href="/administrador/login" class="btn btn-danger w-100">Cerrar Sesión</a>
+        </aside>
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div><div class="admin-crumb">Movil Tech / Administración</div><h1 class="admin-page-title">Panel</h1></div>
+            </header>
+            <main class="admin-content">
+                <section class="admin-dashboard-intro">
+                    <h2 class="h5 mb-2">Bienvenido al panel, Administrador</h2>
+                    <p>¡Has iniciado sesión exitosamente! Desde aquí puedes administrar la tienda.</p>
+                </section>
+                <div class="admin-dashboard-grid">
+                    <a href="/administrador/productos/nuevo" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-plus-square"></i></span>
+                        <span><strong>Agregar producto</strong><small>Registrar un equipo nuevo</small></span>
+                    </a>
+                    <a href="/administrador/productos" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-phone"></i></span>
+                        <span><strong>Mostrar productos</strong><small>Consultar y actualizar el catálogo</small></span>
+                    </a>
+                    <a href="/cliente" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-people"></i></span>
+                        <span><strong>Registros de clientes</strong><small>Revisar clientes registrados</small></span>
+                    </a>
+                    <a href="/compras/BuscarProductsDeClient" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-receipt"></i></span>
+                        <span><strong>Buscar pedidos</strong><small>Consultar productos comprados</small></span>
+                    </a>
+                    <a href="/administrador/productos/backup" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-database"></i></span>
+                        <span><strong>Realizar backup</strong><small>Acceder a respaldo de datos</small></span>
+                    </a>
+                    <a href="/CompraDetalle/catalogo" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-shop"></i></span>
+                        <span><strong>Visualizar catálogo</strong><small>Ver la tienda como cliente</small></span>
+                    </a>
+                    <a href="/" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-house"></i></span>
+                        <span><strong>Menú principal</strong><small>Volver al sitio</small></span>
+                    </a>
+                    <a href="/administrador/login" class="admin-action-card">
+                        <span class="admin-action-icon"><i class="bi bi-box-arrow-left"></i></span>
+                        <span><strong>Cerrar sesión</strong><small>Salir del área administrativa</small></span>
+                    </a>
                 </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/cliente" class="btn btn-warning w-100">Registros de clientes</a>
-                </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/administrador/productos/backup" class="btn btn-secondary w-100">Realizar Backup</a>
-                </div>
-                <div class="col-md-3 mb-2">
-                    <a href="/compras/BuscarProductsDeClient" class="btn btn-warning w-100">Buscar Productos de clientes</a>
-                </div>
-            </div>
+            </main>
         </div>
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-
-        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

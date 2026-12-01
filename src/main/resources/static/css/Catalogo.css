@@ -1,117 +1,176 @@
+/* ============================================================
+   Movil Tech - Catálogo de productos (estilos de página)
+   Requiere global.css
+   ============================================================ */
 
-/*-----------------------FOOTER-------------------------*/
+/* ---------- Barra de filtros ---------- */
 
-footer{
-    background-color: #000000;
+.filters {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: .9rem;
+    display: flex;
+    gap: .7rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 4px 14px rgba(18, 22, 28, .04);
+}
+
+.filters form {
+    display: flex;
+    gap: .7rem;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.form-select {
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: .9rem;
+    padding: .68rem .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47, 111, 237, .12);
+}
+
+.filters .form-select {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ---------- Alerta de stock ---------- */
+
+.catalog-alert {
+    background: #fdecee;
+    border: 1px solid #f6c8ce;
+    border-radius: 12px;
+    color: #d64550;
+    font-weight: 600;
+    padding: .8rem 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+
+.product {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(18, 22, 28, .11);
+    border-color: #d3dbea;
+}
+
+.product-img {
+    height: 235px;
+    display: grid;
+    place-items: center;
+    padding: 1.2rem;
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #f9fbff, #e9eef7);
+    overflow: hidden;
+}
+
+.product-img img {
     width: 100%;
-    max-width: 100%;
-    min-height: auto; /* Deja que la altura se ajuste al contenido */
-    background-size: cover; /*Cubre todo el contenido*/
-    padding: 40px 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .5s var(--ease);
 }
-.contenedor-a{
+
+.product:hover .product-img img {
+    transform: scale(1.06);
+}
+
+.brand-pill {
+    position: absolute;
+    top: .85rem;
+    left: .85rem;
+    background: var(--blue-soft);
+    color: var(--blue-d);
+    font-size: .7rem;
+    font-weight: 600;
+    padding: .28rem .7rem;
+    border-radius: 999px;
+    z-index: 1;
+}
+
+.product-body {
+    padding: 1.1rem 1.25rem .4rem;
+    flex: 1;
+}
+
+.product-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+
+.product-desc {
+    color: var(--muted);
+    font-size: .84rem;
+    margin: 0;
+}
+
+.product-meta {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    padding: 40px;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-.a-1{
-    color: white;
-    padding: 22px 50px;
-    background: linear-gradient(to right, #202020, grey);
-    transition: all 0.3s ease; /*Cuando aplique el efecto hover, el efecto sera mas suave y no brusco como una transicion*/
-}
-.a-1:hover{
-    transform: scale(1.05);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Sombra más grande para dar efecto de elevación */
-}
-.a-1 a{
-    text-decoration: none;
-    color: white;
-    font-family: 'Times New Roman', Times, serif;
-}
-
-.a-2{
-    width: 45%;
-    padding: 12px 0px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    flex-wrap: wrap;    /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-.ag{
-    text-decoration: none;
-    color: white;
-}
-
-/* Media query para pantallas más pequeñas */
-@media (max-width: 768px) {  /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .a-2 { 
-        width: 100%; /* En pantallas más pequeñas, la fila de redes sociales ocupará todo el ancho */
-        justify-content: center;
-    }
-    .a-2 a{
-        margin: 12px 1rem;
-    }
-}
-
-/*--------------------*/
-.contenedor-b{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
-    margin: 1rem 2rem;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
+    padding: .7rem 1.25rem 1rem;
 }
 
-li a{
-    text-decoration: none;
-    color: grey;
+.price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
 }
 
-ul{
-    list-style-type: none;
+.price small {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: .2rem;
 }
 
-.b-1{
+.stock {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    flex-basis: 20%; /* Cada columna ocupará el 20% del ancho en pantallas grandes */
-    margin-bottom: 20px;
+    gap: .4rem;
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--muted);
 }
 
-.b-1 li{
-    margin: 1.5rem;
+.stock::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
 }
 
-/* Media query para pantallas pequeñas */
-@media (max-width: 768px) { /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .contenedor-b {
-        margin: 1rem; 
-        justify-content: center;
-    }
-
-    .b-1 {
-        flex-basis: 100%; /* Las columnas ocuparán todo el ancho en pantallas pequeñas */
-        margin-bottom: 20px;
-    }
+.stock.low {
+    color: #d64550;
 }
 
-.c-1{
-    margin: 2rem;
-    color: grey;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+.stock.low::before {
+    background: #d64550;
+}
+
+.product-foot {
+    padding: 0 1.25rem 1.25rem;
 }

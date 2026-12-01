@@ -1,112 +1,102 @@
-<html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>Carrito de compras</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"> <!-- Agrega Bootstrap Icons -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        
-        <link rel="shortcut icon" href="/imgEstilosIcon/comprar.ico" type="image/x-icon">
-        <link rel="stylesheet" href="/css/mostrarCarrito.css">
-    </head>
-    <body>
-        
-        
-        
-        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
-            <div class="container-fluid">
-                <!-- Logo -->
-                <a href="/Inicio/inicio" class="navbar-brand">
-                    <img src="/img/Logo.png" alt="Logo" style="height: 50px; max-height: 100%; width: auto;">
-                </a>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Carrito de compras</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-                <!-- Botón para dispositivos pequeños -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+    <link rel="shortcut icon" href="/imgEstilosIcon/comprar.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/mostrarCarrito.css">
+</head>
+<body>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <!-- Navegación principal centrada -->
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center" style="height: 60px;">
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/Inicio/inicio">Inicio</a>
-                        </li>                        
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/cliente/loginCliente">Iniciar sesión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/CompraDetalle/catalogo">Visualizar Catálogo</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/compras/mostrarCarrito">Mostrar Carrito</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/servicios/servicio">Servicio</a>
-                        </li>                        
-                    </ul>
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h8.9a1 1 0 001-.8L20 7H6"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-                    <!-- Dropdown del usuario -->
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-decoration-none text-white" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-person-circle fs-2"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end text-center" aria-labelledby="userMenu">
-                            <!-- Información del usuario -->
-                            <p class="fw-bold m-0">
-                                <span th:text="${session.nombre_cliente}">Nombre del Usuario</span>
-                            </p>
-                            <p class="text-muted m-0">
-                                <span th:text="${session.id_cliente}">DNI del Usuario</span>
-                            </p>
-                            <hr class="dropdown-divider">
-
-                            <!-- Opciones del usuario -->
-                            <a class="dropdown-item" href="#">Configuración</a>
-                            <form action="/cliente/cerrarSesion" method="POST" class="d-inline">
-                                <button type="submit" class="dropdown-item text-danger">Cerrar sesión</button>
-                            </form>
-                        </div>
+<!-- ========== NAVBAR ========== -->
+<nav class="mt-navbar">
+    <div class="container-fluid">
+        <a href="/Inicio/inicio" class="mt-brand">
+            <span class="mark"><img src="/img/Logo.png" alt="Logo"></span>
+            Movil Tech
+        </a>
+        <ul class="nav">
+            <li><a class="nav-link" href="/Inicio/inicio">Inicio</a></li>
+            <li><a class="nav-link" href="/cliente/loginCliente">Iniciar sesión</a></li>
+            <li><a class="nav-link" href="/cliente/nuevo">Registrarse</a></li>
+            <li><a class="nav-link" href="/CompraDetalle/catalogo">Visualizar Catálogo</a></li>
+            <li><a class="nav-link active" href="/compras/mostrarCarrito">Mostrar Carrito</a></li>
+            <li><a class="nav-link" href="/servicios/servicio">Servicio</a></li>
+        </ul>
+        <div class="mt-session dropdown">
+            <button class="mt-user" aria-label="Usuario" data-bs-toggle="dropdown" aria-expanded="false">
+                <svg class="i"><use href="#i-user"/></svg>
+            </button>
+            <div class="mt-session-menu dropdown-menu dropdown-menu-end">
+                <div class="mt-session-head">
+                    <span class="mt-avatar" th:text="${session.nombre_cliente != null} ? ${#strings.substring(session.nombre_cliente,0,1)} : 'U'">U</span>
+                    <div class="mt-session-info">
+                        <strong th:text="${session.nombre_cliente}">Nombre del Usuario</strong>
+                        <span class="mt-dni" th:text="${session.id_cliente}">DNI del Usuario</span>
                     </div>
                 </div>
+                <hr class="dropdown-divider">
+                <form action="/cliente/cerrarSesion" method="POST">
+                    <button type="submit" class="dropdown-item mt-logout">
+                        <svg class="i"><use href="#i-login"/></svg>
+                        Cerrar sesión
+                    </button>
+                </form>
             </div>
-        </nav>        
+        </div>
+    </div>
+</nav>
 
-        
-        
-        <div class="container my-5">
-            <h1 class="text-center mb-4">Carrito de Compras</h1>
+<main class="container py-5">
+    <!-- ========== BANNER ========== -->
+    <div class="page-banner">
+        <h1>Carrito de Compras</h1>
+        <p>Revisa tus productos antes de comprar</p>
+    </div>
 
-            <!-- Verificar si hay productos en el carrito -->
-            <div>
-                <table class="table table-bordered">
-                    <thead class="thead-dark">
-                        <tr>
-                            <th>Producto</th>
-                            <th>Imagen</th>
-                            <th>Cantidad</th>
-                            <th>Precio Unitario</th>
-                            <th>Subtotal</th>
-                            <th>Accion</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Iterar sobre los productos añadidos al carrito -->
-                        <!-- Verificar si existen detalles en la compra -->
+    <!-- ========== CARRITO ========== -->
+    <div class="cart-box">
+        <div class="table-responsive">
+            <table class="table cart-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Imagen</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Iterar sobre los detalles de la compra -->
                     <th:block th:if="${compra.detalles != null and !compra.detalles.isEmpty()}">
-                        <!-- Iterar sobre los detalles de la compra -->
                         <th:block th:each="detalle : ${compra.detalles}">
                             <tr>
                                 <td th:text="${detalle.producto.nombre}"></td>
-                                <td><img th:src="@{${detalle.producto.rutaImagen}}" alt="Imagen del producto" style="width: 100px; height: auto;" /></td>
+                                <td>
+                                    <img class="cart-img" th:src="@{${detalle.producto.rutaImagen}}" alt="Imagen del producto">
+                                </td>
                                 <td th:text="${detalle.cantidad}"></td>
                                 <td th:text="${detalle.precioUnitario}"></td>
                                 <td th:text="${detalle.subtotal}"></td>
-
                                 <td>
-                                    <!-- Crear un enlace para eliminar el detalle del carrito -->
-                                    <a th:href="@{/compras/eliminarDelCarrito/{idProducto}(idProducto=${detalle.producto.id_producto})}" 
-                                       class="btn btn-danger btn-sm" 
+                                    <!-- Enlace para eliminar el detalle del carrito -->
+                                    <a th:href="@{/compras/eliminarDelCarrito/{idProducto}(idProducto=${detalle.producto.id_producto})}"
+                                       class="btn-remove"
                                        onclick="return confirm('¿Estás seguro de eliminar este producto?');">
                                         Eliminar
                                     </a>
@@ -114,36 +104,37 @@
                             </tr>
                         </th:block>
                     </th:block>
-                    </tbody>
-                </table>
-                
-                <th:block th:if="${compra.detalles == null or compra.detalles.isEmpty()}">
-                    <tr>
-                        <td colspan="6" class="text-center">Tu carrito está vacío.</td>
+
+                    <!-- Estado vacío -->
+                    <tr class="cart-empty" th:if="${compra.detalles == null or compra.detalles.isEmpty()}">
+                        <td colspan="6">
+                            <div class="ico"><svg class="i"><use href="#i-cart"/></svg></div>
+                            <strong>Tu carrito está vacío.</strong>
+                            <span>Agrega productos desde el catálogo.</span>
+                        </td>
                     </tr>
-                </th:block>
-
-                
-                <!-- Mostrar total de la compra -->
-                <h3 class="text-end">Total: <span th:text="${compra.total}"></span></h3>
-            </div>
-
-            <!-- Botón para proceder con la compra -->
-            <div class="text-center mt-4">
-                <form action="/compras/comprar" method="post">
-                    <button type="submit" class="btn btn-success">Comprar</button>
-                </form>
-            </div>
-
-            <!-- Enlace para volver al catálogo -->
-            <div class="text-center mt-3">
-                <a href="/CompraDetalle/catalogo" class="btn btn-secondary">Volver al catálogo</a>
-            </div>
+                </tbody>
+            </table>
         </div>
 
-        
-        
-        <footer>
+        <!-- Resumen de la compra -->
+        <div class="cart-summary">
+            <div class="cart-total">Total:<b>S/ <span th:text="${compra.total}">0.00</span></b></div>
+            <div class="d-flex gap-2">
+                <a href="/CompraDetalle/catalogo" class="btn btn-soft">Volver al catálogo</a>
+                <form action="/compras/comprar" method="post">
+                    <button type="submit" class="btn btn-green">
+                        Comprar
+                        <svg class="i"><use href="#i-arrow"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
             <div class="contenedor-a">
                 <div class="a-1"><a href="/cliente/nuevo">Registrate para recibir las ofertas recientes</a>
                 </div>
@@ -154,6 +145,7 @@
                     <a class="ag" href="#"><i class="fab fa-linkedin" style="margin: 4px; font-size: 18px;"></i></a>
                 </div>
             </div>
+
 
             <div class="contenedor-b">
                 <div class="b-1">
@@ -215,18 +207,12 @@
                     de cookies
                 </div>
                 <div>
-                    © 2024 Advanced Micro Devices, Movil Tech.
+                    © 2026 Advanced Micro Devices, Movil Tech.
                 </div>
             </div>
         </footer>
 
-        
-        
-        
-        <!-- Agregar Bootstrap JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka1K0Qlmwuyhz3tXOrJr7B7vZCZ3lFxO4+XwpJh5l8APh3DgfFzNpxBh0+zKQFgf" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        
-        
-    </body>
+</body>
 </html>

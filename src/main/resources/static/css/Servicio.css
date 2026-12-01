@@ -1,117 +1,154 @@
-
-/*-----------------------FOOTER-------------------------*/
-
-footer{
-    background-color: #000000;
-    width: 100%;
-    max-width: 100%;
-    min-height: auto; /* Deja que la altura se ajuste al contenido */
-    background-size: cover; /*Cubre todo el contenido*/
-    padding: 40px 0;
-}
-.contenedor-a{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    padding: 40px;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-.a-1{
-    color: white;
-    padding: 22px 50px;
-    background: linear-gradient(to right, #202020, grey);
-    transition: all 0.3s ease; /*Cuando aplique el efecto hover, el efecto sera mas suave y no brusco como una transicion*/
-}
-.a-1:hover{
-    transform: scale(1.05);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Sombra más grande para dar efecto de elevación */
-}
-.a-1 a{
-    text-decoration: none;
-    color: white;
-    font-family: 'Times New Roman', Times, serif;
-}
-
-.a-2{
-    width: 45%;
-    padding: 12px 0px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    flex-wrap: wrap;    /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-.ag{
-    text-decoration: none;
-    color: white;
-}
-
-/* Media query para pantallas más pequeñas */
-@media (max-width: 768px) {  /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .a-2 { 
-        width: 100%; /* En pantallas más pequeñas, la fila de redes sociales ocupará todo el ancho */
-        justify-content: center;
-    }
-    .a-2 a{
-        margin: 12px 1rem;
-    }
-}
-
-/*--------------------*/
-.contenedor-b{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    margin: 1rem 2rem;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-li a{
-    text-decoration: none;
-    color: grey;
-}
-
-ul{
-    list-style-type: none;
-}
-
-.b-1{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    flex-basis: 20%; /* Cada columna ocupará el 20% del ancho en pantallas grandes */
-    margin-bottom: 20px;
-}
-
-.b-1 li{
-    margin: 1.5rem;
-}
-
-/* Media query para pantallas pequeñas */
-@media (max-width: 768px) { /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .contenedor-b {
-        margin: 1rem; 
-        justify-content: center;
-    }
-
-    .b-1 {
-        flex-basis: 100%; /* Las columnas ocuparán todo el ancho en pantallas pequeñas */
-        margin-bottom: 20px;
-    }
-}
-
-.c-1{
-    margin: 2rem;
-    color: grey;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.svc-title {
     text-align: center;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+}
+
+.svc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2.5rem 1.5rem;
+    color: var(--text);
+    text-align: center;
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+}
+
+.svc-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(18, 22, 28, .11);
+    border-color: #d3dbea;
+    color: var(--blue);
+}
+
+.svc-card p {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.02rem;
+}
+
+.svc-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    transition: background .25s, color .25s;
+}
+
+.svc-card:hover .svc-icon {
+    background: var(--blue);
+    color: #fff;
+}
+
+.svc-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* ---------- Footer de Reclamos.html ---------- */
+
+.site-footer {
+    background: #0e1218;
+    color: #8b95a7;
+    padding: 0;
+}
+
+.site-footer .contenedor-a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.6rem max(1.5rem, calc((100% - 1200px) / 2));
+    border-bottom: 1px solid #1c232d;
+}
+
+.site-footer .a-1 {
+    padding: 0;
+    background: none;
+}
+
+.site-footer .a-1 a {
+    color: #fff;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.site-footer .a-2 {
+    width: auto;
+    display: flex;
+    gap: .75rem;
+    padding: 0;
+}
+
+.site-footer .ag {
+    color: #aab3c2;
+    font-size: 1rem;
+}
+
+.site-footer .contenedor-b {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.6rem 1.5rem 1.4rem;
+}
+
+.site-footer .b-1 {
+    display: block;
+    margin: 0;
+}
+
+.site-footer .b-1 h5 {
+    color: #fff !important;
+    font-size: .86rem;
+    font-weight: 600;
+    margin-bottom: .8rem;
+}
+
+.site-footer .b-1 ul {
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer .b-1 li {
+    margin: 0;
+    padding: .24rem 0;
+}
+
+.site-footer .b-1 li a {
+    color: #8b95a7;
+    font-size: .82rem;
+    font-weight: 400;
+}
+
+.site-footer .c-1 {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid #1c232d;
+    color: #8b95a7;
+    font-size: .78rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .site-footer .contenedor-b {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer .contenedor-b {
+        grid-template-columns: 1fr;
+    }
 }

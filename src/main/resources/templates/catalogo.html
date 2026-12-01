@@ -1,154 +1,142 @@
-<html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>CATALOGO</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"> <!-- Agrega Bootstrap Icons -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        
-        <link rel="shortcut icon" href="/imgEstilosIcon/catalogo.ico" type="image/x-icon">
-        <link rel="stylesheet" href="/css/Catalogo.css">
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CATALOGO</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
-            <div class="container-fluid">
-                <!-- Logo -->
-                <a href="/Inicio/inicio" class="navbar-brand">
-                    <img src="/img/Logo.png" alt="Logo" style="height: 50px; max-height: 100%; width: auto;">
-                </a>
+    <link rel="shortcut icon" href="/imgEstilosIcon/catalogo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/Catalogo.css">
+</head>
+<body>
 
-                <!-- Botón para dispositivos pequeños -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h8.9a1 1 0 001-.8L20 7H6"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <!-- Navegación principal centrada -->
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center" style="height: 60px;">
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/Inicio/inicio">Inicio</a>
-                        </li>                        
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/cliente/loginCliente">Iniciar sesión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/CompraDetalle/catalogo">Visualizar Catálogo</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/compras/mostrarCarrito">Mostrar Carrito</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/servicios/servicio">Servicio</a>
-                        </li>                        
-                    </ul>
-
-                    <!-- Dropdown del usuario -->
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-decoration-none text-white" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-person-circle fs-2"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end text-center" aria-labelledby="userMenu">
-                            <!-- Información del usuario -->
-                            <p class="fw-bold m-0">
-                                <span th:text="${session.nombre_cliente}">Nombre del Usuario</span>
-                            </p>
-                            <p class="text-muted m-0">
-                                <span th:text="${session.id_cliente}">DNI del Usuario</span>
-                            </p>
-                            <hr class="dropdown-divider">
-
-                            <!-- Opciones del usuario -->
-                            <a class="dropdown-item" href="#">Configuración</a>
-                            <form action="/cliente/cerrarSesion" method="POST" class="d-inline">
-                                <button type="submit" class="dropdown-item text-danger">Cerrar sesión</button>
-                            </form>
-                        </div>
+<!-- ========== NAVBAR ========== -->
+<nav class="mt-navbar">
+    <div class="container-fluid">
+        <a href="/Inicio/inicio" class="mt-brand">
+            <span class="mark"><img src="/img/Logo.png" alt="Logo"></span>
+            Movil Tech
+        </a>
+        <ul class="nav">
+            <li><a class="nav-link" href="/Inicio/inicio">Inicio</a></li>
+            <li><a class="nav-link" href="/cliente/loginCliente">Iniciar sesión</a></li>
+            <li><a class="nav-link" href="/cliente/nuevo">Registrarse</a></li>
+            <li><a class="nav-link active" href="/CompraDetalle/catalogo">Visualizar Catálogo</a></li>
+            <li><a class="nav-link" href="/compras/mostrarCarrito">Mostrar Carrito</a></li>
+            <li><a class="nav-link" href="/servicios/servicio">Servicio</a></li>
+        </ul>
+        <div class="mt-session dropdown">
+            <button class="mt-user" aria-label="Usuario" data-bs-toggle="dropdown" aria-expanded="false">
+                <svg class="i"><use href="#i-user"/></svg>
+            </button>
+            <div class="mt-session-menu dropdown-menu dropdown-menu-end">
+                <div class="mt-session-head">
+                    <span class="mt-avatar" th:text="${session.nombre_cliente != null} ? ${#strings.substring(session.nombre_cliente,0,1)} : 'U'">U</span>
+                    <div class="mt-session-info">
+                        <strong th:text="${session.nombre_cliente}">Nombre del Usuario</strong>
+                        <span class="mt-dni" th:text="${session.id_cliente}">DNI del Usuario</span>
                     </div>
                 </div>
+                <hr class="dropdown-divider">
+                <form action="/cliente/cerrarSesion" method="POST">
+                    <button type="submit" class="dropdown-item mt-logout">
+                        <svg class="i"><use href="#i-login"/></svg>
+                        Cerrar sesión
+                    </button>
+                </form>
             </div>
-        </nav>        
-        
-      
-        <div class="row">
-            <div class="col-sm-12 mt-4">
-                <h2 class="text-center">Lista de Productos</h2>
-                
-                <div class="container mt-4">
-                    <a href="/CompraDetalle/catalogo" class="btn btn-primary me-2 mt-2 mb-2">Mostrar todo los productos</a>
-                </div>
+        </div>
+    </div>
+</nav>
 
-                <div class="container mt-4">
-                    <form th:action="@{/CompraDetalle/buscarCatalogo}" method="get" class="d-flex">
-                        <select name="marca" class="form-select me-6" required>
-                            <option value="" disabled selected>Seleccione una marca</option>
-                            <option value="Apple">Apple</option>
-                            <option value="Samsung">Samsung</option>
-                            <option value="Motorola">Motorola</option>
-                            <option value="Xiomi">Xiomi</option>
-                            <option value="Huawei">Huawei</option>
-                            <option value="Lg">Lg</option>
-                            <option value="Honor">Honor</option>
-                            <option value="Opo">Oppo</option>
-                            <!-- Agrega más opciones según tus marcas disponibles -->
-                        </select>
-                        <button type="submit" class="btn btn-primary">Buscar</button>
+<main class="container py-5">
+    <!-- ========== BANNER ========== -->
+    <div class="page-banner">
+        <h1>Lista de Productos</h1>
+        <p>Los mejores equipos al mejor precio</p>
+    </div>
+
+    <!-- ========== FILTROS ========== -->
+    <div class="filters">
+        <a href="/CompraDetalle/catalogo" class="btn btn-soft">Mostrar todos los productos</a>
+        <form th:action="@{/CompraDetalle/buscarCatalogo}" method="get">
+            <select name="marca" class="form-select" required>
+                <option value="" disabled selected>Seleccione una marca</option>
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Motorola">Motorola</option>
+                <option value="Xiomi">Xiomi</option>
+                <option value="Huawei">Huawei</option>
+                <option value="Lg">Lg</option>
+                <option value="Honor">Honor</option>
+                <option value="Opo">Oppo</option>
+            </select>
+            <button type="submit" class="btn btn-blue">Buscar</button>
+        </form>
+    </div>
+
+    <!-- Mostrar mensaje de error si no hay stock -->
+    <div th:if="${error != null}" class="catalog-alert">
+        <span th:text="${error}"></span>
+    </div>
+
+    <!-- ========== GRID DE PRODUCTOS ========== -->
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-4 col-xl-3" th:each="producto : ${productos}">
+            <div class="product">
+                <div class="product-img">
+                    <span class="brand-pill" th:text="${producto.marca}">Marca</span>
+                    <img th:src="${producto.rutaImagen}" alt="Imagen del Producto">
+                </div>
+                <div class="product-body">
+                    <h5 class="product-name" th:text="${producto.nombre}">Nombre</h5>
+                    <p class="product-desc" th:text="${producto.descripcion}">Descripción</p>
+                </div>
+                <div class="product-meta">
+                    <span class="price"><small>S/</small><span th:text="${producto.precio}">0.0</span></span>
+                    <span class="stock" th:classappend="${producto.stock < 5} ? ' low'">
+                        Stock: <span th:text="${producto.stock}">0</span>
+                    </span>
+                </div>
+                <div class="product-foot">
+                    <!-- Formulario para añadir al carrito -->
+                    <form th:action="@{/compras/añadirAlCarrito}" method="post">
+                        <input type="hidden" name="idProducto" th:value="${producto.id_producto}">
+                        <button type="submit" class="btn btn-blue w-100">
+                            <svg class="i"><use href="#i-cart"/></svg>
+                            Añadir al Carrito
+                        </button>
                     </form>
-                </div>
-                
-                
-                <!-- Mostrar mensaje de error si no hay stock -->
-                <div th:if="${error != null}" class="alert alert-danger" style="color: red; font-size: 1.5rem;">
-                    <span th:text="${error}"></span>
-                </div>
-                
-                
-                
-                <div class="row justify-content-center">
-                    <div class="col-sm-3" th:each="producto : ${productos}">
-                        <div class="card mb-4" style="max-width: 300px;"> <!-- Tamaño de tarjeta ajustado -->
-                            <div class="card-header">
-                                <label th:text="${producto.nombre}"></label>
-                            </div>
-                            <div class="card-body">
-                                <img th:src="${producto.rutaImagen}" alt="Imagen del Producto" class="card-img-top" style="max-height: 300px; object-fit: cover;"> <!-- Altura de la imagen ajustada -->
-                                <p class="mt-2"><strong>Descripción:</strong> <span th:text="${producto.descripcion}"></span></p>
-                                <p><strong>Marca:</strong> <span th:text="${producto.marca}"></span></p>
-                                <p><strong>Precio:</strong> <span th:text="'S/ '+${producto.precio}"></span></p>
-                                <p><strong>Stock:</strong> 
-                                    <span th:text="${producto.stock}"
-                                        th:style="${producto.stock < 5} ? 'color: red; font-size: 1.2rem; font-family: fantasy;' " >
-                                </p>
-                            </div>
-                            <div class="card-footer text-center">     
-                                <!-- Formulario para añadir al carrito -->
-                                <form th:action="@{/compras/añadirAlCarrito}" method="post">
-                                    <!-- El id del producto se envía como parámetro oculto -->
-                                    <input type="hidden" name="idProducto" th:value="${producto.id_producto}" />
-                                    <button type="submit" class="btn btn-primary me-2">Añadir al Carrito</button>
-                                </form>
-
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
+    </div>
+</main>
 
-
-        
-        <footer>
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
             <div class="contenedor-a">
                 <div class="a-1"><a href="/cliente/nuevo">Registrate para recibir las ofertas recientes</a>
                 </div>
                 <div class="a-2">
-                    <a class="ag" href="https://www.facebook.com/abelpaulo.durandpalacios?locale=es_LA"><i class="fab fa-facebook"></i></a>
-                    <a class="ag" href="https://www.youtube.com/@AbelDurandPalacios"><i class="fab fa-instagram" style="margin: 4px; font-size: 18px;"></i></a>
-                    <a class="ag" href="mailto:abelpaulo.durandpalacios21@gmail.com"><i class="fab fa-twitter" style="margin: 4px; font-size: 18px;"></i> </a>
-                    <a class="ag" href="https://wa.me/922382875"><i class="fab fa-linkedin" style="margin: 4px; font-size: 18px;"></i></a>
+                    <a class="ag" href="#"><i class="fab fa-facebook"></i></a>
+                    <a class="ag" href="#"><i class="fab fa-instagram" style="margin: 4px; font-size: 18px;"></i></a>
+                    <a class="ag" href="#"><i class="fab fa-twitter" style="margin: 4px; font-size: 18px;"></i> </a>
+                    <a class="ag" href="#"><i class="fab fa-linkedin" style="margin: 4px; font-size: 18px;"></i></a>
                 </div>
             </div>
+
 
             <div class="contenedor-b">
                 <div class="b-1">
@@ -210,15 +198,12 @@
                     de cookies
                 </div>
                 <div>
-                    © 2024 Advanced Micro Devices, Movil Tech.
+                    © 2026 Advanced Micro Devices, Movil Tech.
                 </div>
             </div>
         </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    </body>
+</body>
 </html>

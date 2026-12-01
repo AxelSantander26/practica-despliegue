@@ -1,117 +1,115 @@
-
-/*-----------------------FOOTER-------------------------*/
-
-footer{
-    background-color: #000000;
-    width: 100%;
-    max-width: 100%;
-    min-height: auto; /* Deja que la altura se ajuste al contenido */
-    background-size: cover; /*Cubre todo el contenido*/
-    padding: 40px 0;
-}
-.contenedor-a{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    padding: 40px;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
+.cart-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(18, 22, 28, .04);
 }
 
-.a-1{
-    color: white;
-    padding: 22px 50px;
-    background: linear-gradient(to right, #202020, grey);
-    transition: all 0.3s ease; /*Cuando aplique el efecto hover, el efecto sera mas suave y no brusco como una transicion*/
-}
-.a-1:hover{
-    transform: scale(1.05);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Sombra más grande para dar efecto de elevación */
-}
-.a-1 a{
-    text-decoration: none;
-    color: white;
-    font-family: 'Times New Roman', Times, serif;
+.cart-table {
+    margin: 0;
 }
 
-.a-2{
-    width: 45%;
-    padding: 12px 0px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    flex-wrap: wrap;    /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
+.cart-table th {
+    background: #f7f9fc;
+    color: #4a5568;
+    font-size: .74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .95rem 1.2rem;
+    border-bottom: 1px solid var(--line);
 }
 
-.ag{
-    text-decoration: none;
-    color: white;
+.cart-table td {
+    padding: 1rem 1.2rem;
+    vertical-align: middle;
 }
 
-/* Media query para pantallas más pequeñas */
-@media (max-width: 768px) {  /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .a-2 { 
-        width: 100%; /* En pantallas más pequeñas, la fila de redes sociales ocupará todo el ancho */
-        justify-content: center;
-    }
-    .a-2 a{
-        margin: 12px 1rem;
-    }
+.cart-img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    background: radial-gradient(circle at 50% 45%, #f9fbff, #e9eef7);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .35rem;
 }
 
-/*--------------------*/
-.contenedor-b{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+.btn-remove {
+    display: inline-flex;
     align-items: center;
-    margin: 1rem 2rem;
-    flex-wrap: wrap; /*PASAN A LA SIGUIENTE LINEA , CADA VEZ QUE LA PAGINA SE VA REDUCIENDO*/
-}
-
-li a{
-    text-decoration: none;
-    color: grey;
-}
-
-ul{
-    list-style-type: none;
-}
-
-.b-1{
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    flex-basis: 20%; /* Cada columna ocupará el 20% del ancho en pantallas grandes */
-    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid #f0c2c7;
+    border-radius: 9px;
+    color: #d64550;
+    font-size: .8rem;
+    font-weight: 600;
+    padding: .45rem .9rem;
+    transition: background .2s, color .2s, border-color .2s, transform .25s var(--ease);
 }
 
-.b-1 li{
-    margin: 1.5rem;
+.btn-remove:hover {
+    background: #d64550;
+    border-color: #d64550;
+    color: #fff;
+    transform: translateY(-2px);
 }
 
-/* Media query para pantallas pequeñas */
-@media (max-width: 768px) { /*Como nuestro flex:direction: row es ROW se coloca horizontalmente y pasa a la siguiente linea si no hay espacio y el flex-wrap:wrap ayuda para eso tambien*/
-    .contenedor-b {
-        margin: 1rem; 
-        justify-content: center;
-    }
-
-    .b-1 {
-        flex-basis: 100%; /* Las columnas ocuparán todo el ancho en pantallas pequeñas */
-        margin-bottom: 20px;
-    }
-}
-
-.c-1{
-    margin: 2rem;
-    color: grey;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.cart-empty td {
     text-align: center;
+    padding: 3rem 1rem;
+}
+
+.cart-empty .ico {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    animation: drift 8s ease-in-out infinite;
+}
+
+.cart-empty .ico .i {
+    width: 30px;
+    height: 30px;
+}
+
+.cart-empty strong {
+    display: block;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--text);
+}
+
+.cart-empty span {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.3rem 1.2rem;
+    border-top: 1px solid var(--line);
+    background: #fbfcfe;
+}
+
+.cart-total {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.cart-total b {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-left: .5rem;
 }

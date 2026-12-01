@@ -240,7 +240,8 @@ public class CompraController {
     
     /*---PANTALLA DE BUSCAR PRODUCTOS DE CLIENTES (PARA EL ADMINISTRADOR)---*/
     @GetMapping("/BuscarProductsDeClient") 
-    public String mostrarProductCliente() {
+    public String mostrarProductCliente(Model model) {
+        model.addAttribute("compraDetalle", compraDetalleService.listarTodosLosDetalles());
         return "BuscarProductosClientes"; 
     }
     

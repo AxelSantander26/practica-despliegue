@@ -48,4 +48,8 @@ public class CompraDetalleService {
     }
 
     
+    public List<CompraDetalle> listarTodosLosDetalles() {
+        return compraDetalleRepository.findAll();
+    }
+
 }

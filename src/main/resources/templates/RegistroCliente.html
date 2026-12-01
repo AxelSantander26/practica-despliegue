@@ -1,151 +1,160 @@
-<html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>REGISTRO</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"> <!-- Agrega Bootstrap Icons -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>REGISTRO</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <link rel="shortcut icon" href="/imgEstilosIcon/registro.ico" type="image/x-icon">
-        <link rel="stylesheet" href="/css/RegistrarseClient.css">
-    </head>
-    <body>
+    <link rel="shortcut icon" href="/imgEstilosIcon/registro.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/RegistrarseClient.css">
+</head>
+<body>
 
-         <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
-            <div class="container-fluid">
-                <!-- Logo -->
-                <a href="/Inicio/inicio" class="navbar-brand">
-                    <img src="/img/Logo.png" alt="Logo" style="height: 45px; max-height: 100%; width: auto;">
-                </a>
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10h3M8 14h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h8.9a1 1 0 001-.8L20 7H6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></symbol>
+    <symbol id="i-adduser" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.5-6 8-6M18 9v6M15 12h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
-                <!-- Botón para dispositivos pequeños -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <!-- Navegación principal centrada -->
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center" style="height: 60px;">
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/Inicio/inicio">Inicio</a>
-                        </li>                      
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/cliente/loginCliente">Iniciar sesión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/CompraDetalle/catalogo">Visualizar Catálogo</a>
-                        </li>                        
-                        <li class="nav-item">
-                            <a class="nav-link text-white px-3" href="/servicios/servicio">Servicio</a>
-                        </li>                        
-                    </ul>
-
-
-                    <!-- Dropdown del usuario -->
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-decoration-none text-white" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-person-circle fs-2"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end text-center" aria-labelledby="userMenu">
-                            <!-- Información del usuario -->
-                            <p class="fw-bold m-0">
-                                <span th:text="${session.nombre_cliente}">Nombre del Usuario</span>
-                            </p>
-                            <p class="text-muted m-0">
-                                <span th:text="${session.id_cliente}">DNI del Usuario</span>
-                            </p>
-                            <hr class="dropdown-divider">
-
-                            <!-- Opciones del usuario -->
-                            <a class="dropdown-item" href="#">Configuración</a>
-                            <form action="/cliente/cerrarSesion" method="POST" class="d-inline">
-                                <button type="submit" class="dropdown-item text-danger">Cerrar sesión</button>
-                            </form>
-                        </div>
+<!-- ========== NAVBAR ========== -->
+<nav class="mt-navbar">
+    <div class="container-fluid">
+        <a href="/Inicio/inicio" class="mt-brand">
+            <span class="mark"><img src="/img/Logo.png" alt="Logo"></span>
+            Movil Tech
+        </a>
+        <ul class="nav">
+            <li><a class="nav-link" href="/Inicio/inicio">Inicio</a></li>
+            <li><a class="nav-link" href="/cliente/loginCliente">Iniciar sesión</a></li>
+            <li><a class="nav-link active" href="/cliente/nuevo">Registrarse</a></li>
+            <li><a class="nav-link" href="/CompraDetalle/catalogo">Visualizar Catálogo</a></li>
+            <li><a class="nav-link" href="/compras/mostrarCarrito">Mostrar Carrito</a></li>
+            <li><a class="nav-link" href="/servicios/servicio">Servicio</a></li>
+        </ul>
+        <div class="mt-session dropdown">
+            <button class="mt-user" aria-label="Usuario" data-bs-toggle="dropdown" aria-expanded="false">
+                <svg class="i"><use href="#i-user"/></svg>
+            </button>
+            <div class="mt-session-menu dropdown-menu dropdown-menu-end">
+                <div class="mt-session-head">
+                    <span class="mt-avatar" th:text="${session.nombre_cliente != null} ? ${#strings.substring(session.nombre_cliente,0,1)} : 'U'">U</span>
+                    <div class="mt-session-info">
+                        <strong th:text="${session.nombre_cliente}">Nombre del Usuario</strong>
+                        <span class="mt-dni" th:text="${session.id_cliente}">DNI del Usuario</span>
                     </div>
                 </div>
+                <hr class="dropdown-divider">
+                <form action="/cliente/cerrarSesion" method="POST">
+                    <button type="submit" class="dropdown-item mt-logout">
+                        <svg class="i"><use href="#i-login"/></svg>
+                        Cerrar sesión
+                    </button>
+                </form>
             </div>
-        </nav>
+        </div>
+    </div>
+</nav>
 
+<main>
+    <!-- ========== PANTALLA DIVIDIDA: REGISTRARSE ========== -->
+    <div class="auth">
+        <aside class="auth-side">
+            <h1>Crea tu cuenta</h1>
+            <p class="lead-text">Solo toma un minuto. Necesitamos unos pocos datos para empezar.</p>
+            <div class="feat"><span class="box"><svg class="i"><use href="#i-user"/></svg></span>Completa tus datos personales</div>
+            <div class="feat"><span class="box"><svg class="i"><use href="#i-shield"/></svg></span>Elige tu DNI y una contraseña segura</div>
+            <div class="feat"><span class="box"><svg class="i"><use href="#i-cart"/></svg></span>Empieza a comprar al instante</div>
+        </aside>
+        <div class="auth-main">
+            <div class="auth-card wide">
+                <div class="auth-badge"><svg class="i"><use href="#i-adduser"/></svg></div>
+                <h2>Registrarse</h2>
+                <p class="sub">Completa el formulario para crear tu cuenta.</p>
 
-
-        
-        
-        <main class="container my-5">
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <form th:action="@{/cliente/guardar}" th:object="${cliente}" method="post" enctype="multipart/form-data">
-                        <div class="card">
-                            <div class="card-header text-center">
-                                <img src="/imgEstilosIcon/imagen_1.png" alt="Logo" width="50" class="me-2">
-                                Registrarse
-                                <img src="/imgEstilosIcon/imagen_2.png" alt="Usuario" width="50" class="ms-2">
+                <form th:action="@{/cliente/guardar}" th:object="${cliente}" method="post">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-user"/></svg></span>
+                                <input type="text" class="form-control" th:field="*{nombre}" id="nombre"
+                                       placeholder="Ingrese su nombre" required>
                             </div>
-                            <div class="card-body">
-                                
-                                <div class="mb-3">
-                                    <label for="nombre" class="form-label">Nombre</label>
-                                    <input type="text" class="form-control" th:field="*{nombre}" id="nombre"  placeholder="Ingrese su nombre" required>
-                                </div>
-                                <p th:if="${#fields.hasErrors('nombre')}"                       
-                                   th:errors="*{nombre}" style="color: red;"> </p>
-
-                                
-                                 <div class="mb-3">
-                                    <label for="apellido" class="form-label">Apellido</label>
-                                    <input type="text" class="form-control" th:field="*{apellido}" id="apellido" placeholder="Ingrese su apellido" required>
-                                </div>
-                                <p th:if="${#fields.hasErrors('apellido')}"                       
-                                   th:errors="*{apellido}" style="color: red;"> </p>
-                                
-                                
-                                <div class="mb-3">
-                                    <label for="telefono" class="form-label">N° de Celular:</label>
-                                    <input type="text" class="form-control" th:field="*{telefono}" id="telefono" placeholder="Ingrese su número de Celular" required>
-                                </div>
-                                  <p th:if="${#fields.hasErrors('telefono')}"                       
-                                   th:errors="*{telefono}" style="color: red;"> </p>
-                                
-                               
-                                <div class="mb-3">
-                                    <label for="correo" class="form-label">Correo:</label>
-                                    <input type="email" class="form-control"  th:field="*{email}" id="email" placeholder="Ingrese su correo electrónico" required>
-                                </div>
-                                  <p th:if="${#fields.hasErrors('email')}"                       
-                                   th:errors="*{email}" style="color: red;"> </p>
-                                  
-                                
-                                <div class="mb-3">
-                                    <label for="idCliente" class="form-label">Id(DNI):</label>
-                                    <input type="text" class="form-control" th:field="*{idCliente}" id="idCliente"   placeholder="Ingrese sus Dni" required>
-                                </div>
-                                   <p th:if="${#fields.hasErrors('idCliente')}"                       
-                                   th:errors="*{idCliente}" style="color: red;"> </p>
-                                  
-                                  
-                                <div class="mb-3">
-                                    <label for="password" class="form-label">Password:</label>
-                                    <input type="text" class="form-control" th:field="*{password}" id="password" placeholder="Ingrese sus Contraseña" required>
-                                </div>
-                                   <p th:if="${#fields.hasErrors('password')}"                       
-                                   th:errors="*{password}" style="color: red;"> </p>
-                                
-                                
-                                <div class="text-center">
-                                    <button type="submit" class="btn btn-primary">Registrarse</button>
-                                </div>
-                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
                         </div>
-                    </form>
-                </div>
-            </div>
-        </main>
+                        <div class="col-sm-6">
+                            <label for="apellido" class="form-label">Apellido</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-user"/></svg></span>
+                                <input type="text" class="form-control" th:field="*{apellido}" id="apellido"
+                                       placeholder="Ingrese su apellido" required>
+                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="telefono" class="form-label">N° de celular</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-phone"/></svg></span>
+                                <input type="text" class="form-control" th:field="*{telefono}" id="telefono"
+                                       placeholder="Ingrese su celular" required>
+                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="email" class="form-label">Correo</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-mail"/></svg></span>
+                                <input type="email" class="form-control" th:field="*{email}" id="email"
+                                       placeholder="Ingrese su correo" required>
+                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="idCliente" class="form-label">Id (DNI)</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-id"/></svg></span>
+                                <input type="text" class="form-control" th:field="*{idCliente}" id="idCliente"
+                                       placeholder="Ingrese su DNI" required>
+                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('idCliente')}" th:errors="*{idCliente}"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="field">
+                                <span class="ico"><svg class="i"><use href="#i-lock"/></svg></span>
+                                <input type="password" class="form-control" th:field="*{password}" id="password"
+                                       placeholder="Ingrese su contraseña" required>
+                            </div>
+                            <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                        </div>
+                    </div>
 
-        
-        
-        
-        <footer>
+                    <button type="submit" class="btn btn-blue w-100 mt-4">
+                        <svg class="i"><use href="#i-adduser"/></svg>
+                        Registrarse
+                    </button>
+                </form>
+
+                <div class="auth-alt">¿Ya tienes cuenta? <a href="/cliente/loginCliente">Iniciar sesión</a></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
             <div class="contenedor-a">
                 <div class="a-1"><a href="/cliente/nuevo">Registrate para recibir las ofertas recientes</a>
                 </div>
@@ -156,6 +165,7 @@
                     <a class="ag" href="#"><i class="fab fa-linkedin" style="margin: 4px; font-size: 18px;"></i></a>
                 </div>
             </div>
+
 
             <div class="contenedor-b">
                 <div class="b-1">
@@ -217,15 +227,12 @@
                     de cookies
                 </div>
                 <div>
-                    © 2024 Advanced Micro Devices, Movil Tech.
+                    © 2026 Advanced Micro Devices, Movil Tech.
                 </div>
             </div>
         </footer>
 
-        
-        
-        
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    </body>
+</body>
 </html>

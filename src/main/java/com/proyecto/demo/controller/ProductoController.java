@@ -18,6 +18,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -46,7 +48,7 @@ public class ProductoController {
         return "mostrarCarrito"; 
     }
     
-    private static String UPLOAD_DIR = "src/main/resources/static/img/"; // Directorio para guardar imágenes
+    private static final String UPLOAD_DIR = "uploads/products";
 
     
     @Autowired
@@ -100,19 +102,28 @@ public class ProductoController {
                
         if (!foto.isEmpty()) {
             try {
-                // Creo la ruta donde se almacenará el archivo
-                byte[] bytes = foto.getBytes();
-                Path path = Paths.get(UPLOAD_DIR + foto.getOriginalFilename());
-                Files.write(path, bytes);
+                String originalFilename = foto.getOriginalFilename();
+                String extension = "";
+                if (originalFilename != null) {
+                    int extensionIndex = originalFilename.lastIndexOf('.');
+                    if (extensionIndex >= 0) {
+                        extension = originalFilename.substring(extensionIndex).replaceAll("[^A-Za-z0-9.]", "").toLowerCase(Locale.ROOT);
+                    }
+                }
 
-                // Guardo la referencia de la imagen en el producto
-                producto.setRutaImagen("/img/" + foto.getOriginalFilename());
+                String nombreArchivo = UUID.randomUUID() + extension;
+                Path uploadDirectory = Paths.get(UPLOAD_DIR).toAbsolutePath().normalize();
+                Files.createDirectories(uploadDirectory);
+                Path path = uploadDirectory.resolve(nombreArchivo).normalize();
+                Files.write(path, foto.getBytes());
+
+                producto.setRutaImagen("/uploads/products/" + nombreArchivo);
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }                
-                
-        productoService.guardar(producto); //Guarda el objeto Producto en la base de datos 
+        }
+
+                productoService.guardar(producto); //Guarda el objeto Producto en la base de datos 
         return "redirect:/administrador/productos";
     }
     
