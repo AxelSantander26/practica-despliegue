@@ -7,8 +7,16 @@ package com.proyecto.demo.controller;
 import com.proyecto.demo.model.Cliente;
 import com.proyecto.demo.service.ClienteService;
 import jakarta.servlet.http.HttpSession;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -41,6 +49,38 @@ public class ClienteController {
     public String listarClientes(Model model){ //Carga todas las personas desde el servicio y las agrega al modelo para ser mostradas en la vista persona-list
         model.addAttribute("clientes",clienteService.listarTodo()); //el productoService se encarga del manejo y logica con la base de datos
         return "clientes-list";
+    }
+
+    @GetMapping("/exportar")
+    public ResponseEntity<byte[]> exportarClientes() throws IOException {
+        try (XSSFWorkbook workbook = new XSSFWorkbook();
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet("Clientes");
+            Row header = sheet.createRow(0);
+            String[] columnas = {"Id Cliente", "Nombre", "Apellido", "Email", "Telefono"};
+            for (int i = 0; i < columnas.length; i++) {
+                header.createCell(i).setCellValue(columnas[i]);
+            }
+
+            int rowNum = 1;
+            for (Cliente cliente : clienteService.listarTodo()) {
+                Row row = sheet.createRow(rowNum++);
+                row.createCell(0).setCellValue(String.valueOf(cliente.getIdCliente()));
+                row.createCell(1).setCellValue(cliente.getNombre());
+                row.createCell(2).setCellValue(cliente.getApellido());
+                row.createCell(3).setCellValue(cliente.getEmail());
+                row.createCell(4).setCellValue(cliente.getTelefono());
+            }
+
+            for (int i = 0; i < columnas.length; i++) {
+                sheet.autoSizeColumn(i);
+            }
+            workbook.write(output);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=clientes.xlsx")
+                    .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                    .body(output.toByteArray());
+        }
     }
         
     

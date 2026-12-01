@@ -11,6 +11,7 @@ import com.proyecto.demo.service.ProductoService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
@@ -23,6 +24,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -34,6 +36,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
  *
@@ -62,7 +67,43 @@ public class ProductoController {
     public String listarProducto(Model model){ //Carga todo los producotos desde el servicio y las agrega al modelo para ser mostradas en la vista persona-list
         model.addAttribute("productos",productoService.listarTodas()); //el productoService se encarga del manejo y logica con la base de datos
         return "producto-list";
-    }   
+    }
+
+    @GetMapping("/exportar")
+    public ResponseEntity<byte[]> exportarProductos() throws IOException {
+        try (XSSFWorkbook workbook = new XSSFWorkbook();
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet("Productos");
+            Row header = sheet.createRow(0);
+            String[] columnas = {"ID", "Nombre", "Descripcion", "Marca", "Precio", "Stock", "Fecha de Ingreso", "Id administrador"};
+            for (int i = 0; i < columnas.length; i++) {
+                header.createCell(i).setCellValue(columnas[i]);
+            }
+
+            int rowNum = 1;
+            for (Producto producto : productoService.listarTodas()) {
+                Row row = sheet.createRow(rowNum++);
+                row.createCell(0).setCellValue(String.valueOf(producto.getId_producto()));
+                row.createCell(1).setCellValue(producto.getNombre());
+                row.createCell(2).setCellValue(producto.getDescripcion());
+                row.createCell(3).setCellValue(producto.getMarca());
+                row.createCell(4).setCellValue(producto.getPrecio());
+                row.createCell(5).setCellValue(producto.getStock());
+                row.createCell(6).setCellValue(producto.getFechaIngreso() != null ? producto.getFechaIngreso().toString() : "");
+                row.createCell(7).setCellValue(producto.getAdministrador() != null
+                        ? String.valueOf(producto.getAdministrador().getId_administrador()) : "");
+            }
+
+            for (int i = 0; i < columnas.length; i++) {
+                sheet.autoSizeColumn(i);
+            }
+            workbook.write(output);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=productos.xlsx")
+                    .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                    .body(output.toByteArray());
+        }
+    }
     
     
     /*Para crear una nueva producto*/  /*LLENA EL NAVEGADOR, MUESTRA EN EL NAVEGADOR*/
